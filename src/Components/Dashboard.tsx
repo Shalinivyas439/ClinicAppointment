@@ -2,7 +2,8 @@ import { Card } from "primereact/card";
 //import { Button } from "primereact/button";
 import 'primeflex/primeflex.scss';
 import { useEffect, useState } from "react";
-import { get } from "../Shared/api";
+import { get } from "../Shared/Components/api";
+//import CustomCalendar from "../Pages/AppointmentCalendar";
 export default function Dashboard() {
   const [clinicCount, setClinicCount] = useState<number | null>(null);
  const [patientCount, setPatientCount] = useState<number | null>(null);
@@ -59,6 +60,7 @@ export default function Dashboard() {
           {/* <Button label="View Report" icon="pi pi-chart-line" className="mt-5" /> */}
         </Card>
         </div>
+        {/* <CustomCalendar></CustomCalendar> */}
         </div>
 
     </>

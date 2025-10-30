@@ -1,44 +1,21 @@
   import { useState, useEffect } from 'react';
   import { InputText } from 'primereact/inputtext';
   import { Button } from 'primereact/button';
-  import { post, get } from '../Shared/api';
-  import { DataTable } from 'primereact/datatable';
-  import { Column } from 'primereact/column';
+  import { post, get } from '../../Shared/Components/api';
+  
   import 'primeflex/primeflex.scss';
-  import ClinicDropdown from '../Components/ClinicDropdown';
+  import ClinicDropdown from '../../Components/ClinicDropdown';
   import { Dropdown } from 'primereact/dropdown';
-
-  interface ClinicItem {
-    id: number;
-    patientName: string;
-    clinicID: number;
-    appointmentDate: string;
-    timeSlot: string;
-  }
+import AppointmentList from '../BookAppointment/AppointmentList';
 
   export default function Appointment() {
+    
     const [patientName, setPatientName] = useState<string | null>(null);
     const [clinicID, setClinicID] = useState<number | null>(null);
     const [appointmentDate, setAppointmentDate] = useState('');
     const [timeSlotOptions, setTimeSlotOptions] = useState<string[]>([]);
     const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
-    const [list, setList] = useState<ClinicItem[]>([]);
-
-    useEffect(() => {
-      const fetchData = async () => {
-        try {
-          const response = await get<ClinicItem[]>("ClinicAppointment/GetClinicAppointment");
-          if (Array.isArray(response)) {
-            setList(response);
-          } else {
-            console.warn("Unexpected response format:", response);
-          }
-        } catch (error) {
-          console.error("Error fetching clinic data:", error);
-        }
-      };
-      fetchData();
-    }, []);
+    
 
     useEffect(() => {
       const fetchTimeSlots = async () => {
@@ -57,8 +34,13 @@
       fetchTimeSlots();
     }, [clinicID, appointmentDate]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+ const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
+
+  if (!clinicID || !patientName || !appointmentDate || !selectedTimeSlot) {
+    alert("Please fill all fields.");
+    return;
+  }
 
   const data = {
     ClinicID: clinicID,
@@ -71,15 +53,23 @@
 
   try {
     await post("ClinicAppointment/InsertClinicAppointment", data);
-    alert("Clinic Appointment saved successfully.");
+    alert("Your Appointment Booked successfully.");
 
-    const updatedList = await get<ClinicItem[]>("ClinicAppointment/GetClinicAppointment");
-    setList(updatedList);
+    setPatientName(null);
+    setClinicID(null);
+    setAppointmentDate('');
+    setSelectedTimeSlot(null);
+    setTimeSlotOptions([]);
+
+    // const updatedList = await get<ClinicItem[]>("ClinicAppointment/GetClinicAppointment");
+    // setList(updatedList);
   } catch (err) {
     console.error("Error saving appointment:", err);
   }
 };
+
     return (
+      <div>
       <form className="p-fluid" autoComplete="off" onSubmit={handleSubmit}>
         <div className="card">
           <div className="flex">
@@ -129,16 +119,17 @@
           </div>
         </div>
 
-        <div className="card">
-          <DataTable value={list} tableStyle={{ minWidth: '50rem' }}>
-            <Column header="Sr. No." body={(_, options) => options.rowIndex + 1} />
-            <Column field="patientName" header="Patient Name" />
-            <Column field="clinicName" header="Clinic Name" />
-            <Column field="appointmentDate" header="Appointment Date" />
-            <Column field="availableSlot" header="Booked Slot" />
-            
-          </DataTable>
-        </div>
+       
       </form>
+      
+<div className="mt-5">
+        <h3>Booked Appointment Details</h3>
+        <AppointmentList/>
+        
+      </div>
+       
+
+      </div>
+      
     );
   }

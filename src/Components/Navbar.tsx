@@ -31,6 +31,11 @@ export default function Navbar() {
             icon: 'pi pi-star',
             command: () => navigate("pages/Appointment")
         },
+        {
+            label: 'Clinic Appointment Calender',
+            icon: 'pi pi-star',
+            command: () => navigate("pages/Calendar")
+        },
        
        
     ];

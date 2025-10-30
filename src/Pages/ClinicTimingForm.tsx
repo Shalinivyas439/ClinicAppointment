@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { InputText } from "primereact/inputtext";
 import { Button } from "primereact/button";
-import { post,get } from "../Shared/api";
+import { post,get } from "../Shared/Components/api";
 import ClinicDropdown from "../Components/ClinicDropdown";
 import DaysDropdown from "../Components/DropdownOfDays";
 import 'primeflex/primeflex.scss';
@@ -11,8 +11,8 @@ import { Column } from "primereact/column";
     id: number;
     clinicName: string;
     dayName: string;
-     openingTime: string;
-      closingTime: string;
+    openingTime: string;
+    closingTime: string;
        
   }
 export default function ClinicTiming() {
@@ -20,7 +20,7 @@ export default function ClinicTiming() {
   const [dayID, setDays] = useState<number | null>(null);
   const [openingTime, setOpeningTime] = useState<string>("");
   const [closingTime, setClosingTime] = useState<string>("");
-const [list, setList] = useState<ClinicTiming[]>([]);
+  const [list, setList] = useState<ClinicTiming[]>([]);
 useEffect(() => {
   const fetchData = async () => {
     try {

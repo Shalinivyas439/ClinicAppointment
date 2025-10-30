@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Dropdown } from "primereact/dropdown";
-import { get } from "../Shared/api";
-
+import { get } from "../Shared/Components/api";
+import 'primeflex/primeflex.scss';
 interface ClinicItem {
   clinicID: number;
   clinicName: string;

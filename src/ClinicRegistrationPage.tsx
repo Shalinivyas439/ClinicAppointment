@@ -3,7 +3,7 @@ import { InputText } from 'primereact/inputtext';
 import { Button } from 'primereact/button';
 // import { Card } from 'primereact/card';
 // import { Divider } from 'primereact/divider';
-import { post,get } from './Shared/api';
+import { post,get } from './Shared/Components/api';
 import  {  useEffect } from 'react';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
@@ -62,7 +62,11 @@ useEffect(() => {
   await post("ClinicRegistration/InsertClinicData", data);
   alert("Clinic saved successfully.");
 
-  // ✅ Optionally refresh the table
+  setName('');
+    setAddress('');
+    setContact('');
+    setEmail('');
+    
   const updatedList = await get<ClinicItem[]>("ClinicRegistration/GetAllClinicData");
   setList(updatedList);
   console.log("Response keys:", Object.keys(updatedList[0]));
